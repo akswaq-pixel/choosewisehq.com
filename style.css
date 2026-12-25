@@ -40,3 +40,4 @@ footer.site{border-top:1px solid var(--line);background:#fff;color:var(--muted);
 footer.site .wrap{padding-top:24px;padding-bottom:30px}
 footer.site a{color:var(--muted);margin-right:16px}
 @media (max-width:560px){.hero h1{font-size:1.8rem}article h1{font-size:1.65rem}nav a{margin-left:12px}}
+.cta-btn{display:block;text-align:center;background:var(--brand);color:#fff!important;font-weight:700;font-size:1.05rem;padding:15px 18px;border-radius:12px;text-decoration:none;margin:24px 0 6px;box-shadow:0 4px 14px rgba(15,123,95,.25)}.cta-btn:hover{background:var(--brand2)}.cta-note{font-size:.8rem;color:var(--muted);text-align:center;margin:0 0 24px}.shot{margin:26px 0}.shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block}.shot figcaption{font-size:.82rem;color:var(--muted);margin-top:6px;text-align:center}
