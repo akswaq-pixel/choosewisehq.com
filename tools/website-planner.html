@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website planner: time and checklist calculator - ChooseWise HQ</title>
+<meta name="description" content="Work out how long your small business website will take to build and get a step-by-step checklist - free, no sign-up.">
+<link rel="canonical" href="https://choosewisehq.com/tools/website-planner.html">
+<meta property="og:title" content="Website planner: time and checklist calculator">
+<meta property="og:description" content="Work out how long your small business website will take to build and get a step-by-step checklist - free, no sign-up.">
+<meta property="og:image" content="https://choosewisehq.com/img/how-to-choose-a-website-builder.jpg">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}.q h3{margin:0 0 10px}
+.opt{display:block;margin:7px 0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fbfcfd}
+.opt input{margin-right:9px}.opt:has(input:checked){border-color:var(--brand);background:#eef8f4}
+.res{display:none;background:#fff;border:2px solid var(--brand);border-radius:14px;padding:20px;margin:22px 0}
+.res h2{margin-top:0}.alt{color:var(--muted);font-size:.95rem}
+.go{display:inline-block;background:var(--brand);color:#fff!important;font-weight:700;padding:13px 20px;border-radius:12px;text-decoration:none;margin:8px 8px 0 0}
+.go2{display:inline-block;border:1px solid var(--brand);font-weight:700;padding:12px 18px;border-radius:12px;text-decoration:none;margin:8px 0 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}.row label{min-width:230px;font-weight:600}
+select,input[type=number]{padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:1rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:24px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.tile h2{font-size:1.2rem;margin:0 0 8px}</style>
+</head>
+<body>
+<header class="site"><div class="wrap wide">
+  <a class="logo" href="/"><img src="/logo.svg" alt="">ChooseWise HQ</a>
+  <nav><a href="/tools/">Free tools</a><a href="https://www.youtube.com/@choosewisehq" rel="noopener">YouTube</a><a href="/about.html">About</a><a href="/disclosure.html">How we make money</a></nav>
+</div></header>
+<main class="wrap"><article>
+<h1>Website planner: how long will my website take, and what do I need?</h1>
+<p class="meta">Tell us about your site. We work out a realistic time to build it and a step-by-step checklist. No email needed, nothing is saved.</p>
+<p class="disclose">We don't show prices on purpose: they change often. Each tool's own site shows today's price.</p>
+<div class="q">
+<div class="row"><label for="pages">How many pages?</label><input type="number" id="pages" min="1" max="40" value="5"></div>
+<div class="row"><label for="shop">Sell products?</label><select id="shop"><option value="0">No</option><option value="10">Yes, a few (under 20)</option><option value="50">Yes, many</option></select></div>
+<div class="row"><label for="book">Online booking?</label><select id="book"><option value="0">No</option><option value="1">Yes</option></select></div>
+<div class="row"><label for="blog">A blog or news page?</label><select id="blog"><option value="0">No</option><option value="1">Yes</option></select></div>
+<div class="row"><label for="logo">Do you have a logo and photos?</label><select id="logo"><option value="0">Yes, ready</option><option value="1">No, I need to make them</option></select></div>
+<div class="row"><label for="dom">Do you have a domain name (yourname.co.uk)?</label><select id="dom"><option value="0">Yes</option><option value="1">No</option></select></div>
+<div class="row"><label for="skill">How confident with computers?</label><select id="skill"><option value="1.3">Beginner</option><option value="1">Average</option><option value="0.8">Confident</option></select></div>
+<p><button class="go" style="border:0;cursor:pointer;font-size:1rem" onclick="plan()">Make my plan &rarr;</button></p>
+</div>
+<div class="res" id="res"></div>
+<script>
+function plan(){
+  const v = id => +document.getElementById(id).value;
+  const pages = Math.max(1, v('pages')), shop = v('shop'), book = v('book'), blog = v('blog'), logo = v('logo'), dom = v('dom'), sk = v('skill');
+  let h = 2 + pages * 1.2 + (shop ? 3 + shop * 0.15 : 0) + book * 2 + blog * 1.5 + logo * 3 + dom * 0.5;
+  h = Math.round(h * sk * 2) / 2;
+  const days = Math.max(1, Math.ceil(h / 3));
+  const steps = [];
+  if (dom) steps.push('Choose and register a short domain name (see our <a href="/posts/domain-name-mistakes.html">domain mistakes guide</a>).');
+  steps.push('Pick your builder - not sure? Take the <a href="/tools/website-builder-quiz.html">2-minute quiz</a>.');
+  if (logo) steps.push('Make a simple logo and gather 5-10 good photos (a free design tool such as Canva is fine).');
+  steps.push('Write the words for each of your ' + pages + ' page' + (pages > 1 ? 's' : '') + ' first: what you do, who for, how to contact you.');
+  steps.push('Choose a template close to what you want, then swap in your words and photos.');
+  if (shop) steps.push('Add your products with clear photos, then set up payments and delivery options.');
+  if (book) steps.push('Add a booking page, set your opening hours and test a booking yourself.');
+  if (blog) steps.push('Write your first 3 posts so the blog never looks empty.');
+  steps.push('Connect your domain and a matching email address (you@yourname.co.uk).');
+  steps.push('Add the basics: contact details, privacy page, and a clear button on every page.');
+  steps.push('Check it on your phone, ask a friend to try it, then press publish.');
+  const r = document.getElementById('res');
+  r.style.display = 'block';
+  r.innerHTML = '<h2>About ' + h + ' hours of work</h2><p>Spread over roughly <b>' + days + ' day' + (days > 1 ? 's' : '') +
+    '</b> at a relaxed pace (about 3 hours a day). Your checklist:</p><ol>' + steps.map(s => '<li>' + s + '</li>').join('') +
+    '</ol><p class="alt">Want it done step by step? Read <a href="/posts/how-to-choose-a-website-builder.html">How to choose a website builder</a>.</p>';
+  r.scrollIntoView({behavior: 'smooth'});
+}
+</script>
+</article></main>
+<footer class="site"><div class="wrap wide">
+  <a href="/about.html">About</a><a href="/disclosure.html">Affiliate disclosure</a><a href="/privacy.html">Privacy</a>
+  <p>&copy; 2026 ChooseWise HQ.</p>
+</div></footer>
+</body>
+</html>
