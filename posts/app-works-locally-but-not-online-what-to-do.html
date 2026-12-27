@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Fix an App That Works Locally But Not Online - ChooseWise HQ</title>
+<meta name="description" content="Troubleshoot why your app works locally but fails online. Learn about environment variables, database connections, and build steps to get your site live.">
+<link rel="canonical" href="https://choosewisehq.com/posts/app-works-locally-but-not-online-what-to-do.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Fix an App That Works Locally But Not Online">
+<meta property="og:description" content="Troubleshoot why your app works locally but fails online. Learn about environment variables, database connections, and build steps to get your site live.">
+<meta property="og:image" content="https://choosewisehq.com/img/app-works-locally-but-not-online-what-to-do.jpg">
+<meta property="og:url" content="https://choosewisehq.com/posts/app-works-locally-but-not-online-what-to-do.html">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "App Works Locally But Not Online? A Plain-English Fix Guide", "description": "Discover why your app runs on your computer but fails online, covering hosting, environment variables, databases, and practical troubleshooting checks.", "image": "https://choosewisehq.com/img/app-works-locally-but-not-online-what-to-do.jpg", "datePublished": "2026-12-27", "author": {"@type": "Organization", "name": "ChooseWise HQ", "url": "https://choosewisehq.com"}, "publisher": {"@type": "Organization", "name": "ChooseWise HQ", "logo": {"@type": "ImageObject", "url": "https://choosewisehq.com/logo.svg"}}, "mainEntityOfPage": "https://choosewisehq.com/posts/app-works-locally-but-not-online-what-to-do.html"}</script>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my app work on my computer but not online?", "acceptedAnswer": {"@type": "Answer", "text": "Your computer is a private environment with specific files and permissions; a web host is an unfamiliar machine that requires explicit instructions and assets to run your code."}}, {"@type": "Question", "name": "What are environment variables in web hosting?", "acceptedAnswer": {"@type": "Answer", "text": "These are secret keys and passwords that are often excluded during upload for security; you must manually copy these settings into your hosting dashboard to connect to services."}}, {"@type": "Question", "name": "What is the build step in app deployment?", "acceptedAnswer": {"@type": "Answer", "text": "The build step compiles and packages your code for efficiency; if your host does not trigger the correct command, it may display an empty directory or uncompiled files."}}, {"@type": "Question", "name": "How do I troubleshoot a deployed app that won't start?", "acceptedAnswer": {"@type": "Answer", "text": "Inspect the deployment logs in your hosting dashboard to find the exact error message, then verify that your secret keys and database connections are correctly configured."}}, {"@type": "Question", "name": "Why do browsers show a security warning on my new app?", "acceptedAnswer": {"@type": "Answer", "text": "This happens if HTTPS encryption is not enabled; you must ensure secure connections are active to prevent browsers from displaying cautionary screens to your visitors."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://choosewisehq.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://choosewisehq.com/topics/guides.html"}, {"@type": "ListItem", "position": 3, "name": "App Works Locally But Not Online? A Plain-English Fix Guide", "item": "https://choosewisehq.com/posts/app-works-locally-but-not-online-what-to-do.html"}]}</script>
+<!-- seo:v1 -->
+</head>
+<body>
+<header class="site"><div class="wrap wide">
+  <a class="logo" href="/"><img src="/logo.svg" alt="">ChooseWise HQ</a>
+  <nav><a href="/topics/">Topics</a><a href="/tools/">Free tools</a><a href="https://www.youtube.com/@choosewisehq" rel="noopener">YouTube</a><a href="/about.html">About</a><a href="/disclosure.html">How we make money</a></nav>
+</div></header>
+<main class="wrap"><article>
+<p class="meta" style="margin:0 0 6px"><a href="/">Home</a> &rsaquo; <a href="/topics/guides.html">Guides</a></p>
+<h1>App Works Locally But Not Online? A Plain-English Fix Guide</h1>
+<p class="meta">Published 27 December 2026</p>
+<p class="disclose"><strong>#ad</strong> - This guide contains an affiliate link to SiteGround. If you sign up through it, ChooseWise HQ may earn a commission at no extra cost to you. It does not change what we write. Details change: check the official site before you pay.</p>
+
+<p>It is exciting when your new app runs smoothly on your own screen, especially if you built it using an AI assistant or modern code templates. Yet moving that project onto the open web often leads to blank screens or puzzling error notices. Here is a calm, plain-English guide to diagnosing what went wrong and getting your app visible to everyone.</p>
+
+<a class="cta-btn" href="https://www.siteground.com/index.htm?afcode=1fb771e98c3cba3f07f99f599be2e853?sid=guide-app-works-locally-but-not-online-what-to-top" rel="sponsored nofollow noopener" target="_blank">Try SiteGround &rarr;</a><p class="cta-note">#ad - affiliate link: we may earn a commission at no extra cost to you.</p>
+<h2>Your computer is a private bubble</h2>
+<p>When an app runs on your own computer, it benefits from a cosy, forgiving environment. It can quietly read local files, access your saved software tools, and use internal system permissions without resistance.</p>
+<p>When you move the code to the live internet, it arrives on an unfamiliar computer that has none of your personal setup. Unless you provide explicit instructions and every necessary asset, the app will refuse to start.</p>
+<figure class="shot"><a href="https://www.siteground.com/index.htm?afcode=1fb771e98c3cba3f07f99f599be2e853?sid=guide-app-works-locally-but-not-online-what-to-pic" rel="sponsored nofollow noopener" target="_blank"><img src="/img/shots/app-works-locally-but-not-online-what-to-do_1.jpg" alt="SiteGround website home page (screenshot)" loading="lazy" width="1000" height="625"></a><figcaption>SiteGround's website (home page), screenshot taken December 2026. Click the picture to visit their site (#ad).</figcaption></figure>
+<h2>What a web host actually provides</h2>
+<p>A web host is essentially a secure computer running in a data centre, kept switched on and connected to the internet around the clock. Its job is to listen for visitors, serve your files, and run your background logic.</p>
+<p>Without an active hosting platform, your project only exists while your personal laptop is open and running the local code. Choosing a reputable host gives your project a permanent home that anyone can reach.</p>
+<a class="cta-btn" href="https://www.siteground.com/index.htm?afcode=1fb771e98c3cba3f07f99f599be2e853?sid=guide-app-works-locally-but-not-online-what-to-mid" rel="sponsored nofollow noopener" target="_blank">Try SiteGround &rarr;</a><p class="cta-note">#ad - affiliate link: we may earn a commission at no extra cost to you.</p>
+<div class="box"><strong>See also</strong><ul style="margin:6px 0 0"><li><a href="/posts/siteground-guide-for-small-business.html">SiteGround: a plain-English guide for small businesses</a></li><li><a href="/posts/how-to-put-a-lovable-app-online-with-your-own-domain.html">Put your Lovable app online with your own domain</a></li></ul></div>
+<h2>Missing environment variables</h2>
+<p>Most applications rely on secret keys, passwords, and service addresses known as environment variables. On your machine, these usually sit inside a hidden configuration file.</p>
+<p>Because these details are private, modern tools deliberately exclude them when uploading your code online to prevent data leaks. You must manually copy these settings into your hosting dashboard before your live app can connect to external services.</p>
+<figure class="shot"><a href="https://www.siteground.com/index.htm?afcode=1fb771e98c3cba3f07f99f599be2e853?sid=guide-app-works-locally-but-not-online-what-to-pic" rel="sponsored nofollow noopener" target="_blank"><img src="/img/shots/app-works-locally-but-not-online-what-to-do_2.jpg" alt="SiteGround website features (screenshot)" loading="lazy" width="1000" height="625"></a><figcaption>SiteGround's website (features), screenshot taken December 2026. Click the picture to visit their site (#ad).</figcaption></figure>
+<h2>The database connection gap</h2>
+<p>While testing at home, your app probably writes data to a local file or an internal database sitting on your hard drive. Once deployed, an online visitor cannot reach into your computer to read those records.</p>
+<p>To make things work live, you need a hosted cloud database. You then supply your hosting provider with the secure connection link so your app can save user accounts and content properly.</p>
+<h2>Forgetting the build step</h2>
+<p>Modern web applications rarely deliver raw files directly to a visitor&#x27;s browser. Instead, they require a build step that compiles code, tidies up design sheets, and packages everything for maximum efficiency.</p>
+<p>If your host does not know which build command to trigger, it may attempt to run the uncompiled files or show an empty directory. Always check your project documentation to confirm the exact start and build commands.</p>
+<h2>Domains and secure connections</h2>
+<p>To share your work, you need a sensible address. While most hosts offer a default testing address, a custom domain gives your business a polished, credible look.</p>
+<p>Connecting a domain requires pointing your domain records towards your host. You must also ensure that secure HTTPS encryption is enabled, otherwise browsers will display cautionary screens that frighten off potential visitors.</p>
+<h2>A quick troubleshooting checklist</h2>
+<p>Before changing code randomly, inspect the deployment logs provided in your host dashboard. These records show the exact error message the server produced when trying to start.</p>
+<p>Verify that your secret keys match your local settings, check that your database accepts outside connections, and make sure your dependencies are declared in your project file. Methodical checking resolves the vast majority of deployment hiccups.</p>
+<h2>Knowing when to ask for help</h2>
+<p>If you have checked your logs and settings but still face stubborn errors, take a breath. There is no shame in seeking guidance from developer forums, community groups, or a professional freelancer.</p>
+<p>An experienced eye can often identify a mistyped variable name or an overlooked network permission in a matter of minutes, saving you hours of frustrating guesswork.</p>
+
+<div class="box"><strong>Getting your app live</strong>An app fails online when the live server is missing the hidden settings, build commands, or database connections present on your home machine.</div>
+<div class="box"><strong>Try SiteGround <span style="font-weight:400">(#ad)</span></strong><a href="https://www.siteground.com/index.htm?afcode=1fb771e98c3cba3f07f99f599be2e853?sid=guide-app-works-locally-but-not-online-what-to" rel="sponsored nofollow noopener" target="_blank">Try SiteGround &rarr;</a></div>
+<section class="faq"><h2>Questions people ask</h2><h3>Why does my app work on my computer but not online?</h3><p>Your computer is a private environment with specific files and permissions; a web host is an unfamiliar machine that requires explicit instructions and assets to run your code.</p><h3>What are environment variables in web hosting?</h3><p>These are secret keys and passwords that are often excluded during upload for security; you must manually copy these settings into your hosting dashboard to connect to services.</p><h3>What is the build step in app deployment?</h3><p>The build step compiles and packages your code for efficiency; if your host does not trigger the correct command, it may display an empty directory or uncompiled files.</p><h3>How do I troubleshoot a deployed app that won&#x27;t start?</h3><p>Inspect the deployment logs in your hosting dashboard to find the exact error message, then verify that your secret keys and database connections are correctly configured.</p><h3>Why do browsers show a security warning on my new app?</h3><p>This happens if HTTPS encryption is not enabled; you must ensure secure connections are active to prevent browsers from displaying cautionary screens to your visitors.</p></section>
+<div class="box"><strong>Related guides</strong><ul><li><a href="/posts/how-to-put-a-lovable-app-online-with-your-own-domain.html">Put your Lovable app online with your own domain</a></li><li><a href="/posts/do-you-need-a-vpn-for-small-business.html">Do You Need a VPN for Your Small Business? A Plain-English Guide</a></li><li><a href="/posts/siteground-guide-for-small-business.html">SiteGround: a plain-English guide for small businesses</a></li></ul></div>
+</article></main>
+<footer class="site"><div class="wrap wide">
+  <a href="/about.html">About</a><a href="/disclosure.html">Affiliate disclosure</a><a href="/privacy.html">Privacy</a>
+  <p>&copy; 2026 ChooseWise HQ.</p>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c114c998807485db9f6ff0312c4d3e6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
