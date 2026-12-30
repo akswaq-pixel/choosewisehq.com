@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google search preview: title and description - ChooseWise HQ</title>
+<meta name="description" content="Type a page title and description, see roughly how they could look in Google search, and get simple tips. Free, with no sign-up.">
+<link rel="canonical" href="https://choosewisehq.com/tools/google-search-preview.html">
+<meta property="og:title" content="Google search preview: title and description">
+<meta property="og:description" content="Type a page title and description, see roughly how they could look in Google search, and get simple tips. Free, with no sign-up.">
+<meta property="og:image" content="https://choosewisehq.com/img/how-to-choose-a-website-builder.jpg">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}.q h3{margin:0 0 10px}
+.opt{display:block;margin:7px 0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fbfcfd}
+.opt input{margin-right:9px}.opt:has(input:checked){border-color:var(--brand);background:#eef8f4}
+.res{display:none;background:#fff;border:2px solid var(--brand);border-radius:14px;padding:20px;margin:22px 0}
+.res h2{margin-top:0}.alt{color:var(--muted);font-size:.95rem}
+.go{display:inline-block;background:var(--brand);color:#fff!important;font-weight:700;padding:13px 20px;border-radius:12px;text-decoration:none;margin:8px 8px 0 0}
+.go2{display:inline-block;border:1px solid var(--brand);font-weight:700;padding:12px 18px;border-radius:12px;text-decoration:none;margin:8px 0 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}.row label{min-width:230px;font-weight:600}
+select,input[type=number]{padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:1rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:24px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.tile h2{font-size:1.2rem;margin:0 0 8px}</style>
+<style>.row input[type=text],.row textarea{flex:1;min-width:0;width:100%;max-width:430px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit}
+.row textarea{min-height:76px}@media(max-width:560px){.q:not(.cmp .q)>.row{flex-wrap:wrap}.q:not(.cmp .q)>.row>input[type=text],.q:not(.cmp .q)>.row>textarea{flex:1 1 100%;max-width:none}}.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}.cmp .q{margin:0}
+.cmp .row label{min-width:0;flex:1 1 150px}.cmp .row input{width:110px;flex:0 0 110px}.tick{display:flex;gap:10px;align-items:flex-start;margin:11px 0}.tick input{margin-top:6px}
+.serp{font-family:Arial,sans-serif;max-width:600px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-wrap:anywhere}
+.serp .u{font-size:14px;color:#4d5156}.serp .t{font-size:20px;line-height:1.3;color:#1a0dab;margin:4px 0}.serp .d{font-size:14px;line-height:1.55;color:#4d5156}
+.ok{color:#0b5d46;font-weight:700}.warn{color:#8a4b00;font-weight:700}.bad{color:#a32020;font-weight:700}.btn{border:0;cursor:pointer;font-size:1rem}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://choosewisehq.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://choosewisehq.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Google search preview", "item": "https://choosewisehq.com/tools/google-search-preview.html"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap wide">
+  <a class="logo" href="/"><img src="/logo.svg" alt="">ChooseWise HQ</a>
+  <nav><a href="/topics/">Topics</a><a href="/tools/">Free tools</a><a href="https://www.youtube.com/@choosewisehq" rel="noopener">YouTube</a><a href="/about.html">About</a><a href="/disclosure.html">How we make money</a></nav>
+</div></header>
+<main class="wrap"><article>
+<p class="meta"><a href="/">Home</a> &rsaquo; <a href="/tools/">Free tools</a></p>
+<h1>Google search preview: check your page title and description</h1>
+<p class="meta">Type your page title and description and see roughly how they could look in Google. Nothing is saved or sent.</p>
+<div class="q">
+<div class="row"><label for="t">Page title</label><input type="text" id="t" maxlength="200" value="Emergency Plumber in Leeds | Smith Plumbing"></div>
+<div class="row"><label for="d">Description</label><textarea id="d" maxlength="500">Burst pipe or no hot water? Local plumbers covering Leeds and Bradford, with clear prices before we start. Call or book online.</textarea></div>
+<div class="row"><label for="u">Web address</label><input type="text" id="u" maxlength="120" value="www.example.co.uk/emergency-plumber"></div>
+<div class="row"><label for="k">Main words to be found for</label><input type="text" id="k" maxlength="80" value="plumber Leeds"></div>
+</div>
+<h2>Preview</h2>
+<div class="serp"><div class="u" id="pu"></div><div class="t" id="pt"></div><div class="d" id="pd"></div></div>
+<div id="tips" aria-live="polite"></div>
+<h2>What these limits mean</h2>
+<p>Google sets no maximum length for titles or descriptions. It <a href="https://developers.google.com/search/docs/appearance/title-link" rel="noopener">cuts them to fit the device</a>, and it may write its own version. The cut-off points here are common estimates for a computer screen, so put the important words first.</p>
+<ul><li>Say what the page is and where you work: "Boiler repair in Leeds", not "Services".</li><li>Give every page its own title and description.</li><li>Describe the page honestly. A click from someone who wanted something else does not help you.</li></ul>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), c=document.createElement('canvas').getContext('2d');
+  const wide=(s,f)=>{c.font=f;return c.measureText(s).width;};
+  function cut(s,f,max){if(wide(s,f)<=max)return s;const w=s.split(' ');while(w.length>1&&wide(w.join(' ')+' ...',f)>max)w.pop();let x=w.join(' ');while(x.length>1&&wide(x+' ...',f)>max)x=x.slice(0,-1);return x+' ...';}
+  function draw(){
+    const t=$('t').value.trim(), d=$('d').value.trim(), u=$('u').value.trim().replace(/^https?:\/\//i,'').replace(/\/+$/,''), k=$('k').value.trim().toLowerCase();
+    const T='20px Arial', D='14px Arial', ct=cut(t,T,580), cd=cut(d,D,920);
+    $('pu').textContent=u.split('/').join(' › ')||'your address'; $('pt').textContent=ct||'Your page title'; $('pd').textContent=cd||'Your description';
+    const tips=[], say=(c,m)=>tips.push([c,m]);
+    if(!t)say('bad','Add a title.'); else if(ct!==t)say('warn','The title is '+t.length+' characters and may be cut. Try about 60 or fewer.'); else if(t.length<20)say('warn','The title is very short. Add what you do and where.'); else say('ok','The title should fit.');
+    if(!d)say('warn','Add a description, or Google will pick text from the page.'); else if(cd!==d)say('warn','The description is '+d.length+' characters and may be cut. Try about 155 or fewer.'); else if(d.length<70)say('warn','The description is short. Say what the visitor gets.'); else say('ok','The description should fit.');
+    if(k){const miss=k.split(/\s+/).filter(w=>!t.toLowerCase().includes(w)); miss.length?say('warn','Not in the title: '+miss.join(', ')+'. Add it only if it reads naturally.'):say('ok','Your main words are in the title.');}
+    if(/^(home|welcome|untitled)\b/i.test(t))say('warn','"'+t.split(' ')[0]+'" tells a searcher nothing. Start with what you do.');
+    if(t.length>8&&t===t.toUpperCase())say('warn','Capital letters throughout are hard to read.');
+    const o=$('tips');o.textContent='';tips.forEach(x=>{const p=document.createElement('p'),b=document.createElement('span');b.className=x[0];b.textContent=x[0]==='ok'?'Good: ':x[0]==='bad'?'Missing: ':'Check: ';p.append(b,x[1]);o.append(p);});
+  }
+  ['t','d','u','k'].forEach(i=>$(i).addEventListener('input',draw)); draw();
+})();
+</script><h2>More free tools</h2><ul><li><a href="/tools/website-cost-calculator.html">Website cost calculator</a></li><li><a href="/tools/uk-website-rules-checklist.html">UK website rules checklist</a></li><li><a href="/tools/domain-name-checker.html">Domain name checker</a></li><li><a href="/tools/website-builder-quiz.html">Website builder quiz</a></li><li><a href="/tools/website-planner.html">Website planner</a></li></ul>
+</article></main>
+<footer class="site"><div class="wrap wide">
+  <a href="/about.html">About</a><a href="/disclosure.html">Affiliate disclosure</a><a href="/privacy.html">Privacy</a><a href="/editorial-policy.html">How we research</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/cookies.html">Cookies</a>
+  <p>&copy; 2026 ChooseWise HQ.</p>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c114c998807485db9f6ff0312c4d3e6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

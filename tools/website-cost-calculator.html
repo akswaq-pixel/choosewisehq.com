@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website cost calculator: compare over 3 years - ChooseWise HQ</title>
+<meta name="description" content="Compare two website quotes over three years, including renewal prices, VAT, extras and sales fees. Free, with no sign-up.">
+<link rel="canonical" href="https://choosewisehq.com/tools/website-cost-calculator.html">
+<meta property="og:title" content="Website cost calculator: compare over 3 years">
+<meta property="og:description" content="Compare two website quotes over three years, including renewal prices, VAT, extras and sales fees. Free, with no sign-up.">
+<meta property="og:image" content="https://choosewisehq.com/img/how-to-choose-a-website-builder.jpg">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}.q h3{margin:0 0 10px}
+.opt{display:block;margin:7px 0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fbfcfd}
+.opt input{margin-right:9px}.opt:has(input:checked){border-color:var(--brand);background:#eef8f4}
+.res{display:none;background:#fff;border:2px solid var(--brand);border-radius:14px;padding:20px;margin:22px 0}
+.res h2{margin-top:0}.alt{color:var(--muted);font-size:.95rem}
+.go{display:inline-block;background:var(--brand);color:#fff!important;font-weight:700;padding:13px 20px;border-radius:12px;text-decoration:none;margin:8px 8px 0 0}
+.go2{display:inline-block;border:1px solid var(--brand);font-weight:700;padding:12px 18px;border-radius:12px;text-decoration:none;margin:8px 0 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}.row label{min-width:230px;font-weight:600}
+select,input[type=number]{padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:1rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:24px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.tile h2{font-size:1.2rem;margin:0 0 8px}</style>
+<style>.row input[type=text],.row textarea{flex:1;min-width:0;width:100%;max-width:430px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit}
+.row textarea{min-height:76px}@media(max-width:560px){.q:not(.cmp .q)>.row{flex-wrap:wrap}.q:not(.cmp .q)>.row>input[type=text],.q:not(.cmp .q)>.row>textarea{flex:1 1 100%;max-width:none}}.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}.cmp .q{margin:0}
+.cmp .row label{min-width:0;flex:1 1 150px}.cmp .row input{width:110px;flex:0 0 110px}.tick{display:flex;gap:10px;align-items:flex-start;margin:11px 0}.tick input{margin-top:6px}
+.serp{font-family:Arial,sans-serif;max-width:600px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-wrap:anywhere}
+.serp .u{font-size:14px;color:#4d5156}.serp .t{font-size:20px;line-height:1.3;color:#1a0dab;margin:4px 0}.serp .d{font-size:14px;line-height:1.55;color:#4d5156}
+.ok{color:#0b5d46;font-weight:700}.warn{color:#8a4b00;font-weight:700}.bad{color:#a32020;font-weight:700}.btn{border:0;cursor:pointer;font-size:1rem}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://choosewisehq.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://choosewisehq.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Website cost calculator", "item": "https://choosewisehq.com/tools/website-cost-calculator.html"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap wide">
+  <a class="logo" href="/"><img src="/logo.svg" alt="">ChooseWise HQ</a>
+  <nav><a href="/topics/">Topics</a><a href="/tools/">Free tools</a><a href="https://www.youtube.com/@choosewisehq" rel="noopener">YouTube</a><a href="/about.html">About</a><a href="/disclosure.html">How we make money</a></nav>
+</div></header>
+<main class="wrap"><article>
+<p class="meta"><a href="/">Home</a> &rsaquo; <a href="/tools/">Free tools</a></p>
+<h1>Website cost calculator: compare two options over three years</h1>
+<p class="meta">Type in the prices you have been quoted. We add up year one, year two and year three, so a cheap first year cannot hide a dear renewal. Nothing is saved or sent.</p>
+<div class="q"><div class="row"><label for="sales">Online sales a month (£)</label><input type="number" id="sales" min="0" step="any" placeholder="0"></div>
+<p class="alt">Leave at 0 if you will not sell online.</p></div>
+<div class="cmp" id="cmp"></div>
+<p><button class="go btn" id="go">Compare the cost &rarr;</button></p>
+<div class="res" id="res" aria-live="polite"></div>
+<h2>Where to find these numbers</h2>
+<ul><li><strong>Renewal price:</strong> look for small print such as "renews at" on the pricing page or in the basket.</li>
+<li><strong>Sales fee:</strong> the percentage a platform or card processor takes from each order. Ask about both.</li>
+<li><strong>Extras:</strong> email at your own domain, paid apps, plugins or a care plan.</li></ul>
+<p>See real examples in <a href="/posts/small-business-website-cost-uk.html">how much a small business website costs in the UK</a>.</p>
+<script>
+(function(){
+  const F=[['m1','Monthly price, first year (£)'],['m2','Monthly price after that (£)'],['set','One-off set-up or design fee (£)'],['d1','Domain, first year (£)'],['d2','Domain, each later year (£)'],['ex','Extras a month (£)'],['fee','Fee on each sale (%)']];
+  const $=id=>document.getElementById(id), num=id=>{const n=parseFloat($(id).value);return isFinite(n)&&n>0?n:0;};
+  $('cmp').innerHTML=['a','b'].map((k,i)=>'<div class="q"><h3>Option '+(i+1)+'</h3><div class="row"><label for="'+k+'n">Name</label><input type="text" id="'+k+'n" maxlength="40" placeholder="'+(i?'e.g. Freelancer':'e.g. Website builder')+'"></div>'+
+    F.map(f=>'<div class="row"><label for="'+k+f[0]+'">'+f[1]+'</label><input type="number" id="'+k+f[0]+'" min="0" step="any" placeholder="'+(f[0]=='m2'?'same':'0')+'"></div>').join('')+
+    '<label class="tick"><input type="checkbox" id="'+k+'v"><span>These prices do not include VAT (add 20%)</span></label></div>').join('');
+  function years(k){
+    const v=$(k+'v').checked?1.2:1, m1=num(k+'m1'), m2=$(k+'m2').value===''?m1:num(k+'m2'), d1=num(k+'d1'), d2=$(k+'d2').value===''?d1:num(k+'d2'), ex=num(k+'ex')*12, fee=num('sales')*12*num(k+'fee')/100;
+    return [(m1*12+num(k+'set')+d1+ex)*v+fee,(m2*12+d2+ex)*v+fee,(m2*12+d2+ex)*v+fee];
+  }
+  const gbp=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('go').onclick=function(){
+    const o=['a','b'].map((k,i)=>({n:$(k+'n').value.trim()||'Option '+(i+1),y:years(k)})); o.forEach(x=>x.t=x.y[0]+x.y[1]+x.y[2]);
+    const r=$('res'); r.style.display='block'; r.textContent='';
+    const add=(t,x,p)=>{const e=document.createElement(t);e.textContent=x;(p||r).appendChild(e);return e;};
+    if(!o[0].t&&!o[1].t){add('p','Type in at least one price first.');return;}
+    const both=o[0].t&&o[1].t, d=Math.abs(o[0].t-o[1].t), c=o[0].t<o[1].t?o[0]:o[1];
+    add('h2',!both?gbp(o[0].t||o[1].t)+' over three years':d<0.01?'Both cost the same over three years':c.n+' costs '+gbp(d)+' less over three years');
+    const w=document.createElement('div');w.style.overflowX='auto';r.appendChild(w);const tb=add('table','',w);
+    const list=both?o:o.filter(x=>x.t);
+    [['',...list.map(x=>x.n)],['Year 1',...list.map(x=>gbp(x.y[0]))],['Year 2',...list.map(x=>gbp(x.y[1]))],['Year 3',...list.map(x=>gbp(x.y[2]))],['Three years',...list.map(x=>gbp(x.t))]].forEach((row,i)=>{const tr=add('tr','',tb);row.forEach((x,j)=>add(!i||!j?'th':'td',x,tr));});
+    list.filter(x=>x.y[1]>x.y[0]*1.25).forEach(x=>add('p',x.n+' costs '+gbp(x.y[1]-x.y[0])+' more in year two than in year one. Check the renewal price before you sign up.'));
+    if(both&&d>=0.01)add('p','Cheaper is not always better: weigh up support, your own time and what happens if you leave.').className='alt';
+    add('p','Sales fees are worked out on the sales figure you typed, with no VAT added to the fee. Prices can change, so treat this as an estimate.').className='alt';
+    r.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+})();
+</script><h2>More free tools</h2><ul><li><a href="/tools/uk-website-rules-checklist.html">UK website rules checklist</a></li><li><a href="/tools/google-search-preview.html">Google search preview</a></li><li><a href="/tools/domain-name-checker.html">Domain name checker</a></li><li><a href="/tools/website-builder-quiz.html">Website builder quiz</a></li><li><a href="/tools/website-planner.html">Website planner</a></li></ul>
+</article></main>
+<footer class="site"><div class="wrap wide">
+  <a href="/about.html">About</a><a href="/disclosure.html">Affiliate disclosure</a><a href="/privacy.html">Privacy</a><a href="/editorial-policy.html">How we research</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/cookies.html">Cookies</a>
+  <p>&copy; 2026 ChooseWise HQ.</p>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c114c998807485db9f6ff0312c4d3e6"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
