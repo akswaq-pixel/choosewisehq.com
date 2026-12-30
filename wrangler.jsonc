@@ -1,0 +1,15 @@
+{
+  // choosewisehq.com on Cloudflare Workers static hosting.
+  // html_handling "none" keeps every address exactly as it is (/posts/x.html). Cloudflare Pages would redirect it to /posts/x.
+  "name": "choosewisehq",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // pictures and styles skip the worker, so they never count towards the daily request limit
+    "run_worker_first": ["/*", "!/img/*", "!/style.css", "!/logo.svg"]
+  }
+}
