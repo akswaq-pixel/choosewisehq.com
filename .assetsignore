@@ -1,0 +1,9 @@
+.git
+.gitignore
+.assetsignore
+.nojekyll
+CNAME
+wrangler.jsonc
+cloudflare
+.wrangler
+node_modules
