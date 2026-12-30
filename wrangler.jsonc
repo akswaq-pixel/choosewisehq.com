@@ -3,6 +3,12 @@
   // html_handling "none" keeps every address exactly as it is (/posts/x.html). Cloudflare Pages would redirect it to /posts/x.
   "name": "choosewisehq",
   "main": "cloudflare/worker.js",
+  // the DNS records still name GitHub: turning their Cloudflare proxy (orange cloud) off sends visitors back there
+  "routes": [
+    { "pattern": "choosewisehq.com/*", "zone_name": "choosewisehq.com" },
+    { "pattern": "www.choosewisehq.com/*", "zone_name": "choosewisehq.com" }
+  ],
+  "workers_dev": true,
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": ".",
