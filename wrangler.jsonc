@@ -8,7 +8,7 @@
     { "pattern": "choosewisehq.com/*", "zone_name": "choosewisehq.com" },
     { "pattern": "www.choosewisehq.com/*", "zone_name": "choosewisehq.com" }
   ],
-  "workers_dev": true,
+  "workers_dev": false,
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": ".",
