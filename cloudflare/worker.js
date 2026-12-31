@@ -1,5 +1,7 @@
 // Serves the site the way GitHub Pages did: same addresses, www and http sent to https://choosewisehq.com, 404.html when present.
 const HOME = "choosewisehq.com";
+// addresses that never existed but were linked by mistake (Google reported them as 404)
+const MOVED = { "/topics/guides.html": "/topics/" };
 
 export default {
   async fetch(request, env) {
@@ -11,6 +13,7 @@ export default {
     }
     const get = (path) => env.ASSETS.fetch(new Request(new URL(path, url.origin), request));
     const path = url.pathname;
+    if (Object.hasOwn(MOVED, path)) return Response.redirect(url.origin + MOVED[path], 301);
     if (path.endsWith("/")) {
       const page = await get(path + "index.html");
       if (page.status !== 404) return page;
