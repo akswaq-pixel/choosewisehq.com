@@ -39,6 +39,52 @@ async function isAdmin(request) {
   return hex === ADMIN_HASH;
 }
 
+// 1 Jan 2027: made-up addresses are refused. Only the part after the @ is looked up, never the whole address.
+const TYPOS = {
+  "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com",
+  "gmal.com": "gmail.com", "hotmial.com": "hotmail.com", "hotmai.com": "hotmail.com", "hotmail.con": "hotmail.com", "outlok.com": "outlook.com",
+  "outlook.con": "outlook.com", "yaho.com": "yahoo.com", "yahoo.con": "yahoo.com", "iclod.com": "icloud.com", "icloud.con": "icloud.com",
+};
+const THROWAWAY = /(^|\.)(mailinator|guerrillamail|guerrillamailblock|sharklasers|10minutemail|temp-mail|tempmail|yopmail|trashmail|getnada|dispostable|maildrop|throwawaymail|fakeinbox|moakt|mohmal)\.[a-z.]+$/;
+const MADE_UP = /^(any|my|your|no|fake|some|dummy|example)[._-]?(e-?mail|mail|name|one)?$|^(test|testing|asdf+|qwerty|abc|abcd|aaa+|xxx+|123+|none|nobody|noreply|no-reply|name|email)$/;
+
+async function dns(name, type) {
+  let err;
+  for (const server of ["https://cloudflare-dns.com/dns-query", "https://dns.google/resolve"]) {
+    try {
+      const r = await fetch(`${server}?name=${encodeURIComponent(name)}&type=${type}`, {
+        headers: { accept: "application/dns-json" },
+        signal: AbortSignal.timeout(2500),
+      });
+      const d = await r.json();
+      if (r.ok && (d.Status === 0 || d.Status === 3)) return d;
+      err = new Error("dns " + r.status);
+    } catch (e) {
+      err = e;
+    }
+  }
+  throw err;
+}
+
+// "" = fine, otherwise what to tell the visitor
+async function emailProblem(email) {
+  const [name, domain] = email.split("@");
+  if (TYPOS[domain]) return `Did you mean ${name}@${TYPOS[domain]}?`;
+  if (MADE_UP.test(name) || THROWAWAY.test(domain)) return "Please use your real email address, so we can send you new guides.";
+  if (/^\.|\.$|\.\./.test(name) || !/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(domain)) return "Please check the email address.";
+  const cannot = `${domain} cannot receive email. Please check the address.`;
+  try {
+    const mx = await dns(domain, "MX");
+    if (mx.Status === 3) return cannot; // no such website
+    const hosts = (mx.Answer || []).filter((a) => a.type === 15).map((a) => a.data.split(" ").pop());
+    if (hosts.length) return hosts.every((h) => h === ".") ? cannot : ""; // "." = the owner says: no email here
+    if (mx.Status === 0 && !((await dns(domain, "A")).Answer || []).length) return cannot;
+  } catch {
+    // the lookup is down: a real visitor must not be turned away
+  }
+  return "";
+}
+
 async function guides(request, env, url) {
   const box = url.hostname === HOME ? env.GUIDE_LIST.jurisdiction("eu") : env.GUIDE_LIST; // the real list stays in the EU (local tests cannot do that)
   const list = box.get(box.idFromName("main"));
@@ -61,6 +107,8 @@ async function guides(request, env, url) {
       return json({ ok: true });
     }
     if (d.agree !== true) return json({ error: "Please tick the box first." }, 400);
+    const problem = await emailProblem(email);
+    if (problem) return json({ error: problem }, 400);
     const ok = await list.add(email, String(d.wording || "").slice(0, 300), String(d.source || "").replace(/[^\w.\-]/g, "").slice(0, 60));
     return ok ? json({ ok: true }) : json({ error: "We are very busy today. Please try again tomorrow." }, 429);
   }
