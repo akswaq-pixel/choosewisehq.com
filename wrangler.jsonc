@@ -10,6 +10,9 @@
   ],
   "workers_dev": false,
   "compatibility_date": "2026-12-01",
+  // the free guides email list (cloudflare/worker.js, class GuideList)
+  "durable_objects": { "bindings": [{ "name": "GUIDE_LIST", "class_name": "GuideList" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GuideList"] }],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
